@@ -30,7 +30,8 @@
    
   
 
-    --font-size-topnav:var(--fs-14);--font-size-h1:var(--fs-72);
+    --font-size-topnav:var(--fs-14);
+    --font-size-h1:var(--fs-72);
     --font-size-h2:var(--fs-36);
     --font-size-h3:var(--fs-24);
    
@@ -60,6 +61,7 @@
 --color-text-dark: var(--c-gray-dark);
 --color-text-light:var(--c-white);
 --color-hero-background:var(--c-purple);
+--color-header-background:var(--c-purple);
 --color-button-primary-bg:var(--c-cyan);
 --color-button-primary-text:var(--c-gray-dark);
 --color-button-secondary-bg:var(--c-transparent);
@@ -120,7 +122,59 @@ img, picture, svg {
 }
 
 @layer component {
+.topnav {
+    background-color: var(--color-header-background);
+    
+    .topnav__wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-block: 12px;
+        @media (width >= calc(600 / 16 *1rem)){
+            padding-block: 20px;
+        }
 
+    }
+    
+    .topnav__homelink {
+        &:hover {
+            opacity: 0.75;
+        }
+     }
+    .topnav__logo {
+        width: calc(70 / 16 * 1rem);
+        height: auto;
+
+        @media (width >= calc(600 / 16 *1rem)){
+            width: calc(128 / 16 * 1rem);
+            height: auto;
+        }
+     }
+    .topnav__links {
+        display: flex;
+        gap: 20px;
+        list-style-type: none;
+        padding: 0;
+
+         @media (width >= calc(600 / 16 *1rem)) {
+            gap: 40px;
+         }
+    }
+    .topnav__item { }
+    .topnav__link {
+        &:hover {
+            opacity: 0.75;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+        font-size: var(--font-size-topnav);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--color-text-light);
+    }
+}
 
 }
 
@@ -133,6 +187,15 @@ img, picture, svg {
   width:    1px;
   height:   1px;
   overflow: hidden;
+
+  &.skip:focus {
+        left: 0;
+    width: auto;
+    height: auto;
+    background: white;
+    padding: 10px;
+    border: 1px solid;
+  }
 }
 }
 
